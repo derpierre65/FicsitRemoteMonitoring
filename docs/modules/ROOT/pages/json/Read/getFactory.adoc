@@ -36,7 +36,7 @@ include::../Models/_location.adoc[]
 | production | Object[] | List of produced items.
 |   Name | String | Name of the item.
 |   ClassName | String | ClassName of the item.
-|   Amount | String | Number of items stored in Building.
+|   Amount | String | Number of items to be produced.
 |   CurrentProd | Float | Current production rate per minute (amount decreases if an ingredient is unavailable).
 |   MaxProd | Float | Maximum items produced per minute.
 |   ProdPercent | Float | Efficiency Percentage.
@@ -45,10 +45,20 @@ include::../Models/_location.adoc[]
 | ingredients | Object[] | List of required items.
 |   Name | String | Name of the item.
 |   ClassName | String | ClassName of the item.
-|   Amount | String | Number of items stored in Building.
+|   Amount | String | Number of items required for product.
 |   CurrentConsumed | Float | Current consumption rate per minute (amount decreases if an ingredient is unavailable).
 |   MaxConsumed | Float | Maximum items consumed per minute.
 |   ConsPercent | Float | Efficiency Percentage.
+
+// input inventory
+{set:inventory-name:InputInventory}
+{set:inventory-description:A list of items in the input inventory.}
+include::../Models/_inventoryItem.adoc[]
+
+// output inventory
+{set:inventory-name:OutputInventory}
+{set:inventory-description:A list of items in the output inventory.}
+include::../Models/_inventoryItem.adoc[]
 
 | ManuSpeed | Float | Configured speed in % (exceeds 100 if the machine is equipped with a power slug).
 | IsConfigured | Boolean | Is a recipe configured?
